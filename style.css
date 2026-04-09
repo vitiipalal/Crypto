@@ -1,0 +1,113 @@
+:root {
+    --bg-dark: #080a12;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --neon-green: #00ff88;
+    --neon-red: #ff3366;
+    --text-main: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+}
+
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: rgba(255,255,255,0.02);
+    padding: 40px 20px;
+}
+
+.logo {
+    font-size: 22px;
+    color: var(--neon-green);
+    margin-bottom: 40px;
+}
+
+.nav-links li {
+    list-style: none;
+    padding: 12px;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.nav-links li:hover,
+.nav-links li.active {
+    opacity: 1;
+    color: var(--neon-green);
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.crypto-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.crypto-card:hover {
+    transform: translateY(-5px);
+    border: 1px solid var(--neon-green);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.trendup { color: var(--neon-green); }
+.trenddown { color: var(--neon-red); }
+
+.chart-section {
+    margin-top: 40px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.chart-placeholder {
+    display: flex;
+    gap: 10px;
+    height: 200px;
+    align-items: flex-end;
+}
+
+.bar {
+    flex: 1;
+    background: linear-gradient(to top, var(--neon-green), transparent);
+    height: 0;
+    animation: grow 1.5s forwards;
+}
+
+@keyframes grow {
+    to { height: var(--h); }
+}
